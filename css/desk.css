@@ -1,0 +1,727 @@
+/* =========================================================
+   Desk Stage — Seamless Edge-to-Edge Backdrop & Interactive Props
+   ========================================================= */
+.desk-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Continuous wall + table backdrop matched pixel-for-pixel to mesa-alice.jpg */
+.desk-backdrop-wall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 74.1%;
+  background: linear-gradient(
+    180deg,
+    var(--wall-0) 0%,
+    var(--wall-25) 32%,
+    var(--wall-55) 70%,
+    var(--wall-74) 100%
+  );
+  z-index: 1;
+}
+
+.desk-backdrop-table {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 74.09%;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    var(--ink) 0%,
+    var(--ink) 0.8%,
+    var(--table-top) 0.8%,
+    var(--table-mid) 83.0%,
+    var(--ink) 83.0%,
+    var(--ink) 84.1%,
+    var(--table-front) 84.1%,
+    var(--table-front) 93.1%,
+    var(--ink) 93.1%,
+    var(--ink) 94.0%,
+    var(--table-under) 94.0%,
+    var(--table-under) 100%
+  );
+  z-index: 1;
+}
+
+
+
+.desk-stage {
+  position: relative;
+  z-index: 5;
+  width: 1376px;
+  height: 768px;
+  flex-shrink: 0;
+  transform-origin: center center;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+
+}
+
+.desk-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Colored Lamp Light Cone */
+.lamp-color-cone {
+  position: absolute;
+  left: 61%;
+  top: 24%;
+  width: 27%;
+  height: 48%;
+  background: radial-gradient(ellipse 60% 92% at 50% 6%, var(--lamp-tint), transparent 78%);
+  mix-blend-mode: screen;
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 6;
+  transition: background 0.4s ease;
+}
+
+/* Sakura Cherry Blossom Fairy Lights (5-petal SVG silhouette, no circular halo box) */
+.cherry-lights {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.cherry-flower {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  mix-blend-mode: screen;
+  animation: cherryTwinkle 2.8s infinite ease-in-out;
+  transition: transform 0.16s ease, filter 0.3s ease;
+}
+
+.cherry-flower svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 6px var(--cherry-glow));
+}
+
+.cherry-petal {
+  fill: var(--cherry-color);
+  fill-opacity: 0.42;
+  transition: fill 0.35s ease, fill-opacity 0.35s ease;
+}
+
+.cherry-flower.tinted .cherry-petal {
+  fill-opacity: 0.78;
+}
+
+.cherry-flower:hover {
+  transform: scale(1.18);
+}
+
+@keyframes cherryTwinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 0.95; transform: scale(1.06); }
+}
+
+/* Neon alice.dev Hover Link (GitHub) */
+.neon-hotspot {
+  position: absolute;
+  left: 12.2%;
+  top: 37.5%;
+  width: 20.0%;
+  height: 9.5%;
+  z-index: 15;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.neon-github-pill {
+  margin-top: -30px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: #fff8fb;
+  color: var(--ink);
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 var(--ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.neon-hotspot:hover .neon-github-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Live Digital Clock inside Retro Clock Capsule */
+.clock-overlay {
+  position: absolute;
+  left: 69.7%;
+  top: 36.3%;
+  width: 9.9%;
+  height: 7.7%;
+  z-index: 15;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+}
+
+.dwc-date {
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: #f9b8d4;
+}
+
+.dwc-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #fff4f8;
+  text-shadow: 0 0 8px rgba(255, 174, 212, 0.72);
+}
+
+/* Monitor Screen Slot (exact dark display bounds) */
+.monitor-screen-slot {
+  position: absolute;
+  left: 35.4%;
+  top: 35.4%;
+  width: 29.2%;
+  height: 27.0%;
+  z-index: 15;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--screen-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Clean Standby View ("Clique para ligar") */
+.monitor-standby-view {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: radial-gradient(circle at 50% 45%, #46254b 0%, #311836 100%);
+  color: #fff4f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.monitor-standby-view:hover {
+  background: radial-gradient(circle at 50% 45%, #542d5a 0%, #371b3c 100%);
+}
+
+.standby-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff6fa;
+}
+
+.standby-sub {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.62rem;
+  color: rgba(255, 214, 232, 0.78);
+}
+
+/* Login View inside Monitor */
+.monitor-login-view {
+  width: 100%;
+  height: 100%;
+  background: var(--screen-os);
+  background-image: radial-gradient(rgba(115, 48, 88, 0.14) 1.2px, transparent 1.2px);
+  background-size: 11px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.login-card {
+  width: 84%;
+  background: #fffafc;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+  overflow: hidden;
+}
+
+.win-titlebar {
+  height: 22px;
+  padding: 0 9px;
+  background: linear-gradient(90deg, #f5bfd6, #e1c7ef);
+  border-bottom: 1.8px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.win-dots { display: flex; gap: 4px; }
+.win-dots span {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  border: 1.2px solid var(--ink);
+  background: #fff;
+}
+
+.win-title-text { font-family: "JetBrains Mono", monospace; font-size: 0.58rem; font-weight: 700; }
+.login-body { padding: 10px 12px 9px; text-align: center; }
+.login-name { font-family: "Fredoka", sans-serif; font-size: 1.22rem; line-height: 1.1; }
+.login-name span { color: var(--rose); }
+.login-sub { margin-top: 2px; font-size: 0.58rem; color: var(--wine); font-weight: 600; }
+.login-form { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.login-form label { font-size: 0.65rem; font-weight: 700; }
+.login-row { display: flex; gap: 6px; }
+
+.login-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1.8px solid var(--ink);
+  font-family: inherit;
+  font-size: 0.72rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn-primary {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1.8px solid var(--ink);
+  background: var(--rose);
+  color: #fff;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ink);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.btn-primary:hover { background: var(--wine); transform: translateY(-1px); }
+
+.btn-outline {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-family: "Fredoka", sans-serif;
+  cursor: pointer;
+}
+
+.guest-link {
+  margin-top: 6px;
+  background: transparent;
+  border: none;
+  color: var(--wine);
+  font-size: 0.62rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.monitor-os-preview {
+  width: 100%;
+  height: 100%;
+  background: var(--screen-os);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.4rem;
+  color: var(--wine);
+}
+
+/* Turntable Overlay (clean discreet floating pill above lid, never blocks handle) */
+.turntable-overlay {
+  position: absolute;
+  left: 10.8%;
+  top: 52.0%;
+  width: 19.2%;
+  height: 29.0%;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.vinyl-click-area {
+  position: absolute;
+  left: 1%;
+  top: 52%;
+  width: 74%;
+  height: 25%;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+
+
+.mb-notes {
+  position: absolute;
+  top: 14%;
+  right: 10%;
+  display: flex;
+  gap: 8px;
+  color: #fff0f6;
+  font-size: 1.15rem;
+  font-weight: 700;
+  opacity: 0;
+  text-shadow: 0 2px 6px rgba(45, 22, 54, 0.5);
+}
+.turntable-overlay.is-playing .mb-notes { opacity: 1; }
+.turntable-overlay.is-playing .mb-notes span { animation: noteDrift 1.8s infinite ease-in-out; }
+.turntable-overlay.is-playing .mb-notes span:last-child { animation-delay: 0.7s; }
+
+@keyframes noteDrift {
+  0% { transform: translateY(4px); opacity: 0.2; }
+  50% { transform: translateY(-10px); opacity: 1; }
+  100% { transform: translateY(-18px); opacity: 0; }
+}
+
+.tt-controls-bar {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translate(-50%, 6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  border: 1.8px solid var(--ink);
+  background: rgba(255, 246, 248, 0.94);
+  box-shadow: 0 2.5px 0 var(--ink);
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.turntable-overlay:hover .tt-controls-bar,
+.turntable-overlay.is-playing .tt-controls-bar {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tt-btn {
+  width: 22px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1.4px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.62rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.tt-btn.main {
+  width: 28px;
+  background: #f2a9c4;
+  font-weight: 700;
+}
+.tt-btn:hover { background: #ffe7f0; transform: translateY(-1px); }
+
+/* Interactive HTML/CSS 65% Mechanical Keyboard (larger, clean blank keycaps, vector-matched) */
+.keyboard-wrap {
+  position: absolute;
+  left: 36.8%;
+  top: 79.4%;
+  width: 25.0%;
+  height: 12.6%;
+  z-index: 15;
+  perspective: 420px;
+}
+
+.desk-keyboard {
+  width: 100%;
+  height: 100%;
+  padding: 6px 8px 8px;
+  background: #f9e6e2;
+  border: 2.2px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: 0 5px 0 #dfb5b3, 0 7px 0 var(--ink), 0 11px 14px rgba(45, 22, 54, 0.16);
+  transform: rotateX(18deg);
+  transform-origin: center bottom;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kb-row {
+  flex: 1;
+  display: flex;
+  gap: 3.5px;
+  min-height: 0;
+}
+
+.kb-key {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: #fff7f5;
+  box-shadow: 0 2px 0 #e4c3c5, 0 2.8px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.08s ease;
+}
+
+.kb-key.mod {
+  background: #f4c8d8;
+  box-shadow: 0 2px 0 #d69eb3, 0 2.8px 0 var(--ink);
+}
+
+.kb-key.accent {
+  background: #e98cb0;
+  box-shadow: 0 2px 0 #be5d82, 0 2.8px 0 var(--ink);
+}
+
+.kb-key:hover {
+  filter: brightness(1.04);
+}
+
+.kb-key:active,
+.kb-key.pressed {
+  transform: translateY(2px);
+  box-shadow: 0 0.5px 0 var(--ink);
+  background: #ffd7e7;
+}
+
+/* Cursor-Tracking Mouse Sprite over Empty Mousepad */
+.mouse-pad-bounds {
+  position: absolute;
+  left: 62.6%;
+  top: 81.8%;
+  width: 14.6%;
+  height: 8.7%;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.desk-mouse-img {
+  width: 46px;
+  height: auto;
+  filter: drop-shadow(0 3px 4px rgba(45, 22, 54, 0.24));
+  transition: transform 0.08s ease-out;
+}
+
+.desk-mouse-img.clicking {
+  transform: scale(0.93);
+}
+
+/* Invisible Natural Hotspots */
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 14;
+}
+
+.hs-lamp { left: 69.0%; top: 8.0%; width: 11.5%; height: 18.0%; }
+.hs-board { left: 83.5%; top: 25.5%; width: 13.8%; height: 33.0%; }
+.hs-notebook { left: 20.5%; top: 81.8%; width: 16.0%; height: 11.2%; }
+.hs-iphone { left: 68.2%; top: 51.5%; width: 6.5%; height: 28.5%; }
+.hs-headset { left: 80.0%; top: 47.0%; width: 10.0%; height: 23.0%; }
+.hs-books { left: 76.6%; top: 69.5%; width: 15.8%; height: 11.5%; }
+.hs-mug { left: 78.2%; top: 76.5%; width: 9.0%; height: 14.5%; }
+.hs-makeup { left: 89.2%; top: 75.8%; width: 9.2%; height: 16.5%; }
+.hs-tamagotchi { left: 17.4%; top: 16.5%; width: 5.0%; height: 11.2%; }
+.hs-camera { left: 23.2%; top: 14.5%; width: 7.8%; height: 13.2%; }
+
+/* Animated Cherry Charm on iPhone Screen (wiggles on hover) */
+.phone-screen-charm {
+  position: absolute;
+  left: 14%;
+  top: 28%;
+  width: 64%;
+  height: 36%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(4deg);
+  pointer-events: none;
+}
+
+.phone-cherry-svg {
+  width: 34px;
+  height: 34px;
+  transform-origin: 50% 18%;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  filter: drop-shadow(0 2px 3px rgba(45, 22, 54, 0.14));
+}
+
+.hs-iphone:hover .phone-cherry-svg {
+  animation: cherryWiggle 0.65s ease-in-out infinite;
+  filter: drop-shadow(0 3px 6px rgba(255, 118, 174, 0.45));
+}
+
+@keyframes cherryWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1.06); }
+  25% { transform: rotate(-11deg) scale(1.12); }
+  50% { transform: rotate(9deg) scale(1.1); }
+  75% { transform: rotate(-6deg) scale(1.12); }
+}
+
+/* Warm Coffee Steam rising from the Mug */
+.coffee-steam {
+  position: absolute;
+  left: 79.3%;
+  top: 69.8%;
+  width: 5.4%;
+  height: 8.2%;
+  z-index: 13;
+  pointer-events: none;
+}
+
+.coffee-steam svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.steam-line {
+  stroke: rgba(255, 246, 250, 0.72);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  fill: none;
+  filter: blur(0.4px);
+  animation: steamRise 3.1s ease-in-out infinite;
+}
+
+.steam-line.s2 { animation-delay: 0.9s; stroke-width: 2.6; }
+.steam-line.s3 { animation-delay: 1.8s; }
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleY(0.85);
+  }
+  30% {
+    opacity: 0.78;
+  }
+  75% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scaleY(1.08);
+  }
+}
+
+/* Subtle motto inside monitor login card */
+.login-motto {
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.54rem;
+  color: var(--rose);
+  letter-spacing: 0.03em;
+  opacity: 0.9;
+}
+
+/* Scattered Mini Post-its on Desk (live synced with Recados) */
+.desk-sticky-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.desk-postit {
+  position: absolute;
+  width: 68px;
+  min-height: 54px;
+  padding: 5px 6px;
+  border: 1.6px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 2.5px 3px 0 rgba(45, 22, 54, 0.25);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, z-index 0s;
+}
+
+.desk-postit:hover {
+  transform: scale(1.16) rotate(0deg) !important;
+  box-shadow: 4px 5px 0 rgba(45, 22, 54, 0.32);
+  z-index: 25;
+}
+
+.desk-postit-text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.44rem;
+  line-height: 1.25;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.desk-postit-author {
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.4rem;
+  color: var(--wine);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-postit.slot-0 { left: 32.8%; top: 58.6%; background: #fff4a3; transform: rotate(-6deg); }
+.desk-postit.slot-1 { left: 26.2%; top: 82.8%; background: #ffd4e5; transform: rotate(4deg); }
+.desk-postit.slot-2 { left: 3.4%; top: 56.0%; background: #e5d4ff; transform: rotate(-4deg); }
+.desk-postit.slot-3 { left: 65.4%; top: 44.5%; background: #ccf2e2; transform: rotate(5deg); }

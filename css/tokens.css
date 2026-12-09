@@ -1,0 +1,123 @@
+/* =========================================================
+   Design Tokens — AliceOS Y2K Cozy Vector Palette
+   ========================================================= */
+:root {
+  --ink: #2d1636;
+  --blush: #fff6f8;
+  --rose: #d96b96;
+  --wine: #733058;
+  --screen-dark: #351c39;
+  --screen-os: #eee0f5;
+
+  /* Exact edge-matched colors from mesa-alice.jpg */
+  --wall-0: #763062;
+  --wall-25: #8b4070;
+  --wall-55: #a3507e;
+  --wall-74: #a95384;
+  --table-top: #f9b699;
+  --table-mid: #f5b495;
+  --table-front: #d0877e;
+  --table-under: #6d3454;
+
+  /* Dynamic interactive states */
+  --cherry-color: #ffe39e;
+  --cherry-glow: rgba(255, 224, 150, 0.72);
+  --lamp-tint: transparent;
+  --stage-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--wall-0);
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Floating HUD */
+.top-hud {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.brand-badge,
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 2.2px solid var(--ink);
+  background: var(--blush);
+  color: var(--ink);
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.hud-pill {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
+}
+
+.hud-pill:hover,
+.brand-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+  background: #ffffff;
+}
+
+/* Contextual Tooltip */
+.item-tooltip {
+  position: fixed;
+  z-index: 90;
+  padding: 7px 14px;
+  border-radius: 14px;
+  border: 2.2px solid var(--ink);
+  background: #fffafc;
+  color: var(--ink);
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -6px) scale(0.95);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.item-tooltip.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
