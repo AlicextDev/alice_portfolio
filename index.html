@@ -63,8 +63,6 @@
       <!-- Wire Grid Gallery Hotspot -->
       <button class="hotspot hs-board interactive-item" data-open-window="galeria" data-label-pt="Vivências &amp; Fotos 🖼️" data-label-en="Gallery &amp; Moments 🖼️" type="button" aria-label="Abrir galeria de Vivências"></button>
 
-      <!-- Live Sticky Notes Scattered on the Desk (synced with Recados) -->
-
       <!-- Monitor Screen Overlay: Clean Standby -> Login -> Desktop -->
       <div class="monitor-screen-slot" id="monitorScreenSlot">
         <button id="monitorStandbyView" class="monitor-standby-view" type="button">
@@ -125,7 +123,7 @@
       </div>
 
       <!-- Invisible Natural Hotspots (preserving Alice's custom labels) -->
-      <button class="hotspot hs-notebook interactive-item" data-open-window="recados" data-label-pt="Caderno de recados 📝" data-label-en="Guestbook notes 📝" type="button" aria-label="Caderno de recados"></button>
+      <button class="hotspot hs-notebook interactive-item" data-label-pt="Caderno 📓" data-label-en="Notebook 📓" data-toast-pt="Caderno de ideias: um commit por vez ✨" data-toast-en="Idea notebook: one commit at a time ✨" type="button" aria-label="Caderno"></button>
       <button class="hotspot hs-iphone interactive-item" data-open-window="contato" data-label-pt="Entre em Contato📱" data-label-en="Get in touch📱" type="button" aria-label="iPhone — LinkedIn e Email">
         <span class="phone-screen-charm" aria-hidden="true">
           <svg class="phone-cherry-svg" viewBox="0 0 64 64" fill="none">
@@ -188,12 +186,6 @@
               <span class="app-label" data-pt="Projetos" data-en="Projects">Projetos</span>
             </button>
 
-            <button class="app-icon" data-win="recados" type="button">
-              <span class="app-tile tile-cream">
-                <svg viewBox="0 0 48 48" fill="none"><path d="M12 12h24v19l-7 7H12V12Z" fill="#fff2a8" stroke="#2d1636" stroke-width="2.4" stroke-linejoin="round"/><path d="M29 38v-7h7" stroke="#2d1636" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 19h14M17 24h14M17 29h8" stroke="#2d1636" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="11" r="3" fill="#e98cb0" stroke="#2d1636" stroke-width="2"/></svg>
-              </span>
-              <span class="app-label" data-pt="Recados" data-en="Notes">Recados</span>
-            </button>
 
             <button class="app-icon" data-win="stack" type="button">
               <span class="app-tile tile-peach">
@@ -324,19 +316,19 @@
     <div class="win-content">
       <h4 data-pt="Engenharia &amp; Back-end" data-en="Engineering &amp; Back-end">Engenharia &amp; Back-end</h4>
       <div class="chips big">
-        <span>TypeScript</span><span>Python</span><span>Node.js</span><span>JavaScript</span><span>APIs REST</span><span>Integração de Sistemas</span><span>NestJS</span>
+        <span>TypeScript</span><span>Python</span><span>Node.js</span><span>JavaScript</span><span>APIs REST</span><span>Integração de Sistemas</span><span>NestJS</span><span>Supabase Edge Functions</span>
       </div>
       <h4 data-pt="Dados, Cloud &amp; Banco" data-en="Data, Cloud &amp; Databases">Dados, Cloud &amp; Banco</h4>
       <div class="chips big">
-        <span>SQL</span><span>MySQL</span><span>Firebase Firestore (NoSQL)</span><span>Docker</span><span>AWS Cloud</span><span>ERP</span>
+        <span>SQL</span><span>PostgreSQL</span><span>MySQL</span><span>Supabase (Auth, Storage, RLS)</span><span>Firebase (NoSQL)</span><span>Docker</span><span>AWS Cloud</span><span>Cloudflare</span><span>ERP</span>
       </div>
       <h4 data-pt="Qualidade, Segurança &amp; Agilidade" data-en="Quality, Security &amp; Agile">Qualidade, Segurança &amp; Agilidade</h4>
       <div class="chips big">
-        <span>Git &amp; GitHub (PRs / Code Review)</span><span>Testes Unitários e Automatizados</span><span>Segurança de Dados (.env, Auth)</span><span>Postman</span><span>Insomnia</span><span>Scrum &amp; Kanban</span>
+        <span>Git &amp; GitHub (PRs / Code Review)</span><span>GitHub Actions (CI)</span><span>Testes Unitários e Automatizados</span><span>Vitest</span><span>Playwright (E2E)</span><span>Zod</span><span>Segurança de Dados (.env, Auth)</span><span>Postman</span><span>Insomnia</span><span>Scrum &amp; Kanban</span>
       </div>
       <h4 data-pt="Front-end, Mobile, Automação &amp; IA" data-en="Front-end, Mobile, Automation &amp; AI">Front-end, Mobile, Automação &amp; IA</h4>
       <div class="chips big">
-        <span>React Native</span><span>Expo</span><span>HTML5</span><span>CSS3</span><span>Pandas</span><span>RPA (PyAutoGUI)</span><span>ServiceNow</span><span>OCR</span><span>Machine Learning (RandomForest, KNN)</span><span>Engenharia de Prompts (LLMs)</span>
+        <span>React</span><span>Next.js</span><span>React Native</span><span>Expo</span><span>Vite</span><span>Tailwind CSS</span><span>HTML5</span><span>CSS3</span><span>Pandas</span><span>RPA (PyAutoGUI)</span><span>ServiceNow</span><span>OCR</span><span>Machine Learning (RandomForest, KNN)</span><span>Gemini API</span><span>Engenharia de Prompts (LLMs)</span>
       </div>
     </div>
   </template>
@@ -358,28 +350,16 @@
       <div class="gallery-stage">
         <button id="galPrev" class="gal-nav" type="button" aria-label="Foto anterior">‹</button>
         <figure class="gal-figure">
-          <img id="galImg" src="Componetes/foto.jpeg" alt="Vivências" />
-          <figcaption id="galCaption"></figcaption>
+          <div class="gal-frame" id="galFrame">
+            <div class="gal-polaroid" id="galPolaroid">
+              <img id="galImg" src="Componetes/foto.jpeg" alt="Vivências" />
+              <figcaption id="galCaption"></figcaption>
+            </div>
+          </div>
         </figure>
         <button id="galNext" class="gal-nav" type="button" aria-label="Próxima foto">›</button>
       </div>
       <div id="galDots" class="gal-dots"></div>
-    </div>
-  </template>
-
-  <template id="tpl-recados">
-    <div class="win-content">
-      <div class="arcade-banner">
-        <span class="arcade-icon">📝</span>
-        <div>
-          <h3 data-pt="Recados · alice.dev" data-en="Guestbook · alice.dev">Recados · alice.dev</h3>
-          <p class="muted" data-pt="Mural interativo de recadinhos e post-its na mesa." data-en="Interactive guestbook and desk sticky notes.">Mural interativo de recadinhos e post-its na mesa.</p>
-        </div>
-      </div>
-      <div class="arcade-stage">
-        <p class="arcade-badge" data-pt="EM BREVE · PRÓXIMO MÓDULO" data-en="COMING SOON · NEXT MODULE">EM BREVE · PRÓXIMO MÓDULO</p>
-        <p data-pt="Em breve você poderá deixar um recadinho aqui e vê-lo colado como post-it na minha mesa! Estou preparando a integração com banco de dados para salvar os recados de todos os visitantes." data-en="Soon you'll be able to leave a note here and see it pinned as a sticky note on my desk! I'm preparing the database integration to save messages from all visitors.">Em breve você poderá deixar um recadinho aqui e vê-lo colado como post-it na minha mesa! Estou preparando a integração com banco de dados para salvar os recados de todos os visitantes.</p>
-      </div>
     </div>
   </template>
 
@@ -429,13 +409,17 @@
       <div class="arcade-banner">
         <span class="arcade-icon">👾</span>
         <div>
-          <h3 data-pt="Arcade · alice.dev" data-en="Arcade · alice.dev">Arcade · alice.dev</h3>
-          <p class="muted" data-pt="Espaço reservado para o mini-game interativo do portfólio." data-en="Reserved space for the portfolio interactive mini-game.">Espaço reservado para o mini-game interativo do portfólio.</p>
+          <h3 data-pt="Arcade · Tinta &amp; Neblina" data-en="Arcade · Tinta &amp; Neblina">Arcade · Tinta &amp; Neblina</h3>
+          <p class="muted" data-pt="Londres, 1889. Leia os documentos, recorte pistas, ligue tudo no quadro e acuse quem, como e por quê." data-en="London, 1889. Read the documents, clip clues, link them on the board and accuse who, how and why.">Londres, 1889. Leia os documentos, recorte pistas, ligue tudo no quadro e acuse quem, como e por quê.</p>
         </div>
       </div>
-      <div class="arcade-stage">
-        <p class="arcade-badge" data-pt="EM BREVE · PRÓXIMO MÓDULO" data-en="COMING SOON · NEXT MODULE">EM BREVE · PRÓXIMO MÓDULO</p>
-        <p data-pt="Você clicou no Tamagotchi da prateleira! Aqui vamos conectar o joguinho personalizado em uma próxima atualização." data-en="You clicked the shelf Tamagotchi! Here we will plug in the custom mini-game in an upcoming update.">Você clicou no Tamagotchi da prateleira! Aqui vamos conectar o joguinho personalizado em uma próxima atualização.</p>
+      <div class="arcade-game">
+        <iframe src="jogos/tinta-neblina/index.html" title="Tinta &amp; Neblina — protótipo jogável" loading="lazy" allow="fullscreen"></iframe>
+      </div>
+      <div class="arcade-actions">
+        <span class="arcade-badge" data-pt="PROTÓTIPO JOGÁVEL · MVP EM DESENVOLVIMENTO" data-en="PLAYABLE PROTOTYPE · MVP IN PROGRESS">PROTÓTIPO JOGÁVEL · MVP EM DESENVOLVIMENTO</span>
+        <a class="proj-link" href="jogos/tinta-neblina/index.html" target="_blank" rel="noopener" data-pt="Jogar em tela cheia ↗" data-en="Play full screen ↗">Jogar em tela cheia ↗</a>
+        <a class="proj-link" href="https://github.com/AlicextDev/tinta-neblina" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </template>

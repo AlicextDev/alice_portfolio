@@ -211,18 +211,66 @@
 .term-input-row input { flex: 1; background: transparent; border: none; color: #fff; font-family: inherit; font-size: 0.8rem; outline: none; }
 
 .gallery-stage { display: flex; align-items: center; gap: 10px; }
-.gal-figure { flex: 1; margin: 0; text-align: center; }
-.gal-figure img { width: 100%; max-height: 430px; object-fit: contain; background: #f8eff4; border-radius: 10px; border: 2.2px solid var(--ink); }
-.gal-figure figcaption { margin-top: 6px; font-family: "Fredoka", sans-serif; color: var(--wine); }
+.gal-figure { flex: 1; min-width: 0; margin: 0; text-align: center; }
+/* Moldura: fundo desfocado da própria foto + polaroid centralizada (funciona para fotos em pé e deitadas) */
+.gal-frame {
+  position: relative;
+  height: clamp(260px, 56vh, 460px);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border-radius: 10px;
+  border: 2.2px solid var(--ink);
+  background: #f8eff4;
+  overflow: hidden;
+}
+.gal-frame::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: var(--gal-bg, none) center / cover no-repeat;
+  filter: blur(22px) saturate(1.1);
+  opacity: 0.55;
+}
+.gal-polaroid {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 8px 8px 0;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 26px rgba(45, 22, 54, 0.3);
+  transform: rotate(-1.2deg);
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.25s ease;
+}
+.gal-polaroid.is-loading { opacity: 0; }
+.gal-figure .gal-polaroid img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(clamp(260px, 56vh, 460px) - 28px - 44px);
+  object-fit: contain;
+  border-radius: 2px;
+}
+.gal-figure figcaption {
+  width: 0;
+  min-width: 100%;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 4px 6px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.85rem;
+  color: var(--wine);
+}
 .gal-nav { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; font-size: 1.2rem; cursor: pointer; }
 .gal-dots { margin-top: 10px; display: flex; justify-content: center; gap: 6px; }
 .gal-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; cursor: pointer; }
 .gal-dot.active { background: var(--rose); }
 
-.note-form { display: flex; gap: 6px; margin: 10px 0 12px; flex-wrap: wrap; }
-.note-form input { flex: 1; min-width: 130px; padding: 6px 9px; border: 2px solid var(--ink); border-radius: 8px; }
-.notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.note-card { padding: 9px; border-radius: 8px; border: 2px solid var(--ink); background: #fff6b8; font-size: 0.82rem; }
 
 .music-now { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .music-disc { font-size: 2.1rem; display: inline-block; }
@@ -360,6 +408,30 @@
   color: var(--wine);
 }
 
+/* Arcade: Tinta & Neblina */
+.arcade-game {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: #0b0806;
+  overflow: hidden;
+}
+.arcade-game iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.arcade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 10px;
+}
+.os-window.win-jogos { width: min(860px, calc(100% - 28px)); }
+
+/* Projetos: ações do card */
+.proj-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: auto; }
+.proj-play { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.proj-note { font-size: 0.78rem; font-weight: 600; color: var(--wine); }
+
 /* Larger window presets for Sobre, Projetos & Vivências */
 .os-window.win-sobre { width: min(650px, calc(100% - 28px)); }
 .os-window.win-projetos { width: min(670px, calc(100% - 28px)); }
@@ -409,7 +481,6 @@
   cursor: pointer;
 }
 
-.notes-empty {
   grid-column: 1 / -1;
   text-align: center;
   padding: 20px 14px;

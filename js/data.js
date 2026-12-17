@@ -53,12 +53,30 @@ window.AliceApp.DATA = {
 
   projects: [
     {
-      tag: "Mobile Full-Stack",
+      tag: "Jogo Web · React & TypeScript",
+      title: "Tinta & Neblina — Jogo de Investigação",
+      pt: "Jogo de investigação para navegador na Londres de 1889: o jogador examina documentos da polícia sobre uma mesa, recorta trechos, liga pistas num quadro e acusa quem, como e por quê. Casos em JSON validados com Zod, pontuação como função pura com testes unitários, testes de ponta a ponta com Playwright e CI.",
+      en: "Browser detective game set in 1889 London: the player examines police documents on a desk, clips excerpts, links clues on a board and accuses who, how and why. Cases are JSON validated with Zod, scoring is a unit-tested pure function, with Playwright end-to-end tests and CI.",
+      stack: ["React", "TypeScript", "Vite", "Zod", "Vitest", "Playwright"],
+      url: "https://github.com/AlicextDev/tinta-neblina",
+      arcade: true
+    },
+    {
+      tag: "Mobile Full-Stack · IA",
       title: "ClosetMe — Guarda-roupa Digital",
-      pt: "Aplicativo mobile com banco não relacional (Firestore/NoSQL), autenticação (Firebase Auth), proteção de credenciais (.env) e regras de exclusão segura de dados.",
-      en: "Mobile app built with Firestore/NoSQL, Firebase Auth, environment credential protection (.env), and secure data deletion rules.",
-      stack: ["React Native", "Expo", "TypeScript", "Firebase"],
+      pt: "App mobile de guarda-roupa inteligente: cadastro de peças com remoção de fundo e atributos preenchidos por IA (Gemini), sugestões de looks, provador virtual e combinações salvas. Back-end em Supabase com Auth, Postgres com regras de acesso (RLS), Storage e Edge Functions que guardam as chaves de API.",
+      en: "Smart wardrobe mobile app: add garments with background removal and AI-filled attributes (Gemini), outfit suggestions, virtual try-on and saved combinations. Supabase back-end with Auth, Postgres with row-level security (RLS), Storage and Edge Functions that keep API keys server-side.",
+      stack: ["React Native", "Expo", "TypeScript", "Supabase", "Gemini"],
       url: "https://github.com/AlicextDev/ClosetMe"
+    },
+    {
+      tag: "SaaS Full-Stack",
+      title: "Marqê — Agendamento para Beleza",
+      pt: "Plataforma SaaS de agendamento automático para profissionais de beleza. O cliente agenda pelo link da profissional, sem login e sem senha, e um robô do WhatsApp envia esse link. Painel com serviços, horários e regras, onboarding guiado, regras de agenda validadas no banco e proteção contra robôs.",
+      en: "Automated booking SaaS for beauty professionals. Clients book through the professional's link with no login or password, and a WhatsApp bot sends that link. Dashboard for services, hours and rules, guided onboarding, booking rules enforced in the database and bot protection.",
+      stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Cloudflare"],
+      url: null,
+      note: { pt: "🔒 Repositório privado · em desenvolvimento", en: "🔒 Private repository · in progress" }
     },
     {
       tag: "Liderança Técnica · Back-end",
@@ -93,12 +111,12 @@ window.AliceApp.DATA = {
       url: "https://github.com/AlicextDev/Python-IA-Intelig-ncia-Artificial-e-Previs-es"
     },
     {
-      tag: "Web",
+      tag: "Web Full-Stack",
       title: "Estudo da Raposa",
-      pt: "Plataforma web de organização de estudos construída com foco em usabilidade e estrutura limpa.",
-      en: "Web study organization platform built with focus on usability and clean structure.",
-      stack: ["HTML5", "CSS3", "JavaScript"],
-      url: "https://github.com/AlicextDev/Estudo-da-raposa"
+      pt: "Plataforma de estudos full-stack com Pomodoro, flashcards e gestão de matérias, construída com foco em usabilidade e estrutura limpa.",
+      en: "Full-stack study platform with Pomodoro, flashcards and subject management, built with focus on usability and clean structure.",
+      stack: ["JavaScript", "Node.js", "SQL", "HTML5", "CSS3"],
+      url: "https://github.com/AlicextDev/Fox-Study"
     }
   ],
 
@@ -112,8 +130,6 @@ window.AliceApp.DATA = {
     { src: "Componetes/estudos1.jpeg", pt: "Rotina de Estudos & Arquitetura", en: "Study & Architecture Routine" }
   ],
 
-  /* Recados iniciais (vazio por padrão; você pode adicionar/editar aqui no formato { author: "Nome", text: "Recado" }) */
-  defaultNotes: [],
 
   winMeta: {
     sobre: { pt: "Sobre mim", en: "About me" },
@@ -121,7 +137,6 @@ window.AliceApp.DATA = {
     stack: { pt: "Stack Técnica", en: "Tech Stack" },
     terminal: { pt: "Terminal", en: "Terminal" },
     galeria: { pt: "Vivências", en: "Gallery" },
-    recados: { pt: "Recados", en: "Notes" },
     musica: { pt: "Música", en: "Music" },
     curriculo: { pt: "Currículo", en: "Resume" },
     jogos: { pt: "Jogos", en: "Games" },

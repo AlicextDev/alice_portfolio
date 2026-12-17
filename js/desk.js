@@ -231,39 +231,5 @@ window.AliceApp.initDesk = function ({ state, data, audio, os }) {
     });
   });
 
-  /* Scattered Mini Post-its on Desk synced with Recados */
-  function renderDeskNotes(notesList) {
-    const container = document.getElementById("deskStickyNotes");
-    if (!container) return;
-    container.innerHTML = "";
-    const recent = (notesList || []).slice(0, 4);
-    recent.forEach((n, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `desk-postit slot-${idx}`;
-      btn.setAttribute("aria-label", `Recado de ${n.author}`);
-
-      const txt = document.createElement("span");
-      txt.className = "desk-postit-text";
-      txt.textContent = `“${n.text}”`;
-
-      const auth = document.createElement("span");
-      auth.className = "desk-postit-author";
-      auth.textContent = `— ${n.author}`;
-
-      btn.append(txt, auth);
-      btn.addEventListener("mouseenter", () => {
-        showItemTooltip(btn, state.lang === "pt" ? `Recado de ${n.author} 📝` : `Note from ${n.author} 📝`, true);
-      });
-      btn.addEventListener("mouseleave", hideItemTooltip);
-      btn.addEventListener("click", () => {
-        hideItemTooltip();
-        if (!state.loggedIn) os.enterOS(nameInput.value);
-        setTimeout(() => os.openWindow("recados"), state.loggedIn ? 40 : 380);
-      });
-      container.appendChild(btn);
-    });
-  }
-
-  return { updateStageScale, updateClock, renderDeskNotes, hideTooltip: () => itemTooltip.classList.remove("show") };
+  return { updateStageScale, updateClock, hideTooltip: () => itemTooltip.classList.remove("show") };
 };

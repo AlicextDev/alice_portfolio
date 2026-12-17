@@ -135,14 +135,23 @@ window.AliceApp.createOS = function ({ state, data, audio, getDesk }) {
       const card = document.createElement("article");
       card.className = "proj-card";
       const chipsHtml = p.stack.map((s) => `<span>${s}</span>`).join("");
-      const linkHtml = p.url
+      const githubHtml = p.url
         ? `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">GitHub ↗</a>`
+        : "";
+      const arcadeHtml = p.arcade
+        ? `<button class="proj-link proj-play" type="button" data-open-subwin="jogos" data-pt="▶ Jogar no Arcade" data-en="▶ Play in the Arcade">${state.lang === "en" ? "▶ Play in the Arcade" : "▶ Jogar no Arcade"}</button>`
+        : "";
+      const noteHtml = p.note
+        ? `<span class="proj-note" data-pt="${p.note.pt}" data-en="${p.note.en}">${p.note[state.lang]}</span>`
+        : "";
+      const actionsHtml = githubHtml || arcadeHtml || noteHtml
+        ? `<div class="proj-actions">${arcadeHtml}${githubHtml}${noteHtml}</div>`
         : "";
       card.innerHTML = `
         <div class="proj-top"><span class="proj-tag">${p.tag}</span><strong>${p.title}</strong></div>
         <p data-pt="${p.pt}" data-en="${p.en}">${p[state.lang]}</p>
         <div class="chips">${chipsHtml}</div>
-        ${linkHtml}`;
+        ${actionsHtml}`;
       grid.appendChild(card);
     });
   }
@@ -152,10 +161,11 @@ window.AliceApp.createOS = function ({ state, data, audio, getDesk }) {
     const form = win.querySelector("#termForm");
     const input = win.querySelector("#termInput");
     const responses = {
-      help: "Comandos: whoami, stack, projects, contact, clear",
+      help: "Comandos: whoami, stack, projects, play, contact, clear",
       whoami: "Alice Xavier Tavares — Engenharia de Software (Back-end & Arquitetura) · Ciência da Computação (UCB).",
-      stack: "Core: TypeScript, Python, Node.js, SQL, MySQL, REST APIs, Docker, AWS | Extras: React Native, Pandas, RPA, RandomForest/KNN.",
-      projects: "ClosetMe | FarmáciaSUS (OCR + REST) | Estudo da Raposa | Churn Rate | Automação Python | Credit Scoring IA.",
+      stack: "Core: TypeScript, Python, Node.js, SQL, PostgreSQL, REST APIs, Docker, AWS | Web & Mobile: React, Next.js, React Native, Supabase, Tailwind | Qualidade: Vitest, Playwright, CI | Extras: Pandas, RPA, Gemini, RandomForest/KNN.",
+      projects: "Tinta & Neblina (jogo) | ClosetMe | Marqê (SaaS) | FarmáciaSUS (OCR + REST) | Churn Rate | Automação Python | Credit Scoring IA | Estudo da Raposa.",
+      play: "Abrindo o Arcade... boa investigação, detetive! 🔍",
       contact: "faculxtalice@gmail.com | github.com/AlicextDev | linkedin.com/in/alice-xavier-44765320a/"
     };
 
@@ -174,6 +184,7 @@ window.AliceApp.createOS = function ({ state, data, audio, getDesk }) {
         res.style.color = "#ffd0e2";
         res.textContent = responses[cmd] || `Comando não encontrado: ${cmd}. Digite 'help'.`;
         output.appendChild(res);
+        if (cmd === "play") openWindow("jogos");
       }
       input.value = "";
       output.scrollTop = output.scrollHeight;
@@ -184,8 +195,19 @@ window.AliceApp.createOS = function ({ state, data, audio, getDesk }) {
     const win = state.openWindows.get("galeria");
     if (!win) return;
     const item = data.galleryItems[state.galIndex];
-    win.querySelector("#galImg").src = item.src;
-    win.querySelector("#galCaption").textContent = item[state.lang];
+    const img = win.querySelector("#galImg");
+    const polaroid = win.querySelector("#galPolaroid");
+    const frame = win.querySelector("#galFrame");
+    const caption = item[state.lang];
+    if (!img.src.endsWith(encodeURI(item.src))) {
+      polaroid.classList.add("is-loading");
+      img.onload = () => polaroid.classList.remove("is-loading");
+      img.src = item.src;
+    }
+    img.alt = caption;
+    // URL absoluta: dentro de uma variável CSS, url() relativo seria resolvido a partir de css/
+    frame.style.setProperty("--gal-bg", `url("${new URL(item.src, document.baseURI).href}")`);
+    win.querySelector("#galCaption").textContent = caption;
     const dots = win.querySelector("#galDots");
     dots.innerHTML = "";
     data.galleryItems.forEach((_, idx) => {
@@ -210,59 +232,6 @@ window.AliceApp.createOS = function ({ state, data, audio, getDesk }) {
       renderGallery();
     });
     renderGallery();
-  }
-
-  const NOTES_STORAGE_KEY = "alice_dev_notes";
-
-  function loadNotes() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "null");
-      if (Array.isArray(saved)) return saved;
-    } catch {
-      /* fallback */
-    }
-    return data.defaultNotes;
-  }
-
-  function initNotes(win) {
-    const list = win.querySelector("#notesList");
-    const form = win.querySelector("#noteForm");
-    function render() {
-      const notes = loadNotes();
-      list.innerHTML = "";
-      if (!notes.length) {
-        const empty = document.createElement("p");
-        empty.className = "notes-empty";
-        empty.dataset.pt = "Nenhum recado ainda — seja o primeiro a deixar um post-it na mesa ✨";
-        empty.dataset.en = "No notes yet — be the first to leave a sticky note on the desk ✨";
-        empty.textContent = empty.dataset[state.lang];
-        list.appendChild(empty);
-      } else {
-        notes.forEach((n) => {
-          const card = document.createElement("div");
-          card.className = "note-card";
-          const p = document.createElement("p");
-          p.textContent = `“${n.text}”`;
-          const s = document.createElement("small");
-          s.textContent = `— ${n.author}`;
-          card.append(p, s);
-          list.appendChild(card);
-        });
-      }
-      const desk = getDesk();
-      if (desk && desk.renderDeskNotes) desk.renderDeskNotes(notes);
-    }
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const author = win.querySelector("#noteAuthor").value.trim();
-      const text = win.querySelector("#noteText").value.trim();
-      if (!author || !text) return;
-      const notes = [{ author, text }, ...loadNotes()].slice(0, 12);
-      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
-      form.reset();
-      render();
-    });
-    render();
   }
 
   function syncMusicUI() {
@@ -307,7 +276,7 @@ window.AliceApp.createOS = function ({ state, data, audio, getDesk }) {
     const win = document.createElement("article");
     win.className = `os-window win-${id}`;
     const offset = (state.openWindows.size % 5) * 26;
-    const estW = id === "galeria" ? 760 : (id === "projetos" || id === "sobre" ? 660 : 560);
+    const estW = id === "jogos" ? 860 : id === "galeria" ? 760 : (id === "projetos" || id === "sobre" ? 660 : 560);
     win.style.left = `${Math.max(14, Math.min(150 + offset, osLayer.clientWidth - estW - 24))}px`;
     win.style.top = `${18 + offset}px`;
 
@@ -386,5 +355,5 @@ window.AliceApp.createOS = function ({ state, data, audio, getDesk }) {
     if (desk) desk.updateClock();
   });
 
-  return { enterOS, exitToDesk, openWindow, syncMusicUI, loadNotes };
+  return { enterOS, exitToDesk, openWindow, syncMusicUI };
 };
