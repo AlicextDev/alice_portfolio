@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Fredoka, 'Plus Jakarta Sans', sans-serif">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2d1636" opacity=".12"/></pattern>
+  </defs>
+  <rect width="640" height="400" fill="#ffeede"/>
+  <rect width="640" height="400" fill="url(#dots)"/>
+  <path d="M560 44l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M74 330l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffe0b5" stroke="#2d1636" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <g transform="translate(110 200)">
+    <circle r="100" fill="#fff" stroke="#2d1636" stroke-width="3.5"/>
+    <path d="M0-100A100 100 0 1 1 -95 31" fill="none" stroke="#f9a57a" stroke-width="16" stroke-linecap="round" transform="scale(.86)"/>
+    <text y="10" text-anchor="middle" font-size="34" font-weight="700" fill="#2d1636">24:59</text>
+    <text y="40" text-anchor="middle" font-size="15" font-weight="600" fill="#2d1636" opacity=".7">foco</text>
+    <path d="M-14-104q14-26 28 0" fill="#bcebd7" stroke="#2d1636" stroke-width="3"/>
+  </g>
+  <g transform="translate(270 96) rotate(-5)">
+    <rect x="7" y="7" width="220" height="140" rx="14" fill="#2d1636" opacity=".18"/>
+    <rect width="220" height="140" rx="14" fill="#fff6c9" stroke="#2d1636" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(286 120) rotate(3)">
+    <rect x="7" y="7" width="220" height="140" rx="14" fill="#2d1636" opacity=".18"/>
+    <rect width="220" height="140" rx="14" fill="#fff" stroke="#2d1636" stroke-width="3.5"/>
+    <text x="110" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#d96b96">FLASHCARD</text>
+    <text x="110" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#2d1636">O que é um JOIN?</text>
+    <text x="110" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#2d1636" opacity=".6">toque para virar ↻</text>
+  </g>
+  <g transform="translate(470 300)">
+    <path d="M-44 10L-30-40L0-14L30-40L44 10Q30 46 0 50Q-30 46-44 10z" fill="#f9a57a" stroke="#2d1636" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M-22 22Q0 42 22 22Q14 48 0 48Q-14 48-22 22z" fill="#fff" stroke="#2d1636" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="-16" cy="6" r="4.5" fill="#2d1636"/><circle cx="16" cy="6" r="4.5" fill="#2d1636"/><circle cy="30" r="5" fill="#2d1636"/>
+  </g>
+</svg>

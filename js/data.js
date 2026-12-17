@@ -32,7 +32,7 @@ window.AliceApp.DATA = {
 
   experiences: [
     {
-      date: "SET/2026 — ATUAL",
+      date: "SET/2026 — DEZ/2026",
       role: "Estagiária de Desenvolvimento de Software — CDS Solutions",
       pt: "Desenvolvimento full-stack com TypeScript e código limpo, integrações via APIs REST, Pull Requests e Code Reviews em equipe ágil, e testes funcionais ponta a ponta.",
       en: "Full-stack development with TypeScript and clean code, REST API integrations, Pull Requests & Code Reviews in agile teams, and end-to-end functional testing."
@@ -55,6 +55,7 @@ window.AliceApp.DATA = {
     {
       tag: "Jogo Web · React & TypeScript",
       title: "Tinta & Neblina — Jogo de Investigação",
+      image: "Componetes/projetos/tinta-neblina.svg",
       pt: "Jogo de investigação para navegador na Londres de 1889: o jogador examina documentos da polícia sobre uma mesa, recorta trechos, liga pistas num quadro e acusa quem, como e por quê. Casos em JSON validados com Zod, pontuação como função pura com testes unitários, testes de ponta a ponta com Playwright e CI.",
       en: "Browser detective game set in 1889 London: the player examines police documents on a desk, clips excerpts, links clues on a board and accuses who, how and why. Cases are JSON validated with Zod, scoring is a unit-tested pure function, with Playwright end-to-end tests and CI.",
       stack: ["React", "TypeScript", "Vite", "Zod", "Vitest", "Playwright"],
@@ -64,6 +65,7 @@ window.AliceApp.DATA = {
     {
       tag: "Mobile Full-Stack · IA",
       title: "ClosetMe — Guarda-roupa Digital",
+      image: "Componetes/projetos/closetme.svg",
       pt: "App mobile de guarda-roupa inteligente: cadastro de peças com remoção de fundo e atributos preenchidos por IA (Gemini), sugestões de looks, provador virtual e combinações salvas. Back-end em Supabase com Auth, Postgres com regras de acesso (RLS), Storage e Edge Functions que guardam as chaves de API.",
       en: "Smart wardrobe mobile app: add garments with background removal and AI-filled attributes (Gemini), outfit suggestions, virtual try-on and saved combinations. Supabase back-end with Auth, Postgres with row-level security (RLS), Storage and Edge Functions that keep API keys server-side.",
       stack: ["React Native", "Expo", "TypeScript", "Supabase", "Gemini"],
@@ -72,6 +74,7 @@ window.AliceApp.DATA = {
     {
       tag: "SaaS Full-Stack",
       title: "Marqê — Agendamento para Beleza",
+      image: "Componetes/projetos/marqe.svg",
       pt: "Plataforma SaaS de agendamento automático para profissionais de beleza. O cliente agenda pelo link da profissional, sem login e sem senha, e um robô do WhatsApp envia esse link. Painel com serviços, horários e regras, onboarding guiado, regras de agenda validadas no banco e proteção contra robôs.",
       en: "Automated booking SaaS for beauty professionals. Clients book through the professional's link with no login or password, and a WhatsApp bot sends that link. Dashboard for services, hours and rules, guided onboarding, booking rules enforced in the database and bot protection.",
       stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Cloudflare"],
@@ -81,6 +84,7 @@ window.AliceApp.DATA = {
     {
       tag: "Liderança Técnica · Back-end",
       title: "FarmáciaSUS (Porto Digital / Extreme Group)",
+      image: "Componetes/projetos/farmaciasus.svg",
       pt: "Liderança técnica de aplicação em ServiceNow para gestão de estoque de medicamentos na saúde pública com validação de receitas via OCR, APIs REST e Flow Designer — selecionado entre os melhores para o evento final Coday.",
       en: "Technical leadership of a ServiceNow public-health medication stock app with OCR prescription validation, REST APIs, and Flow Designer — selected among top projects for Coday.",
       stack: ["ServiceNow", "OCR", "Flow Designer", "APIs REST"],
@@ -89,6 +93,7 @@ window.AliceApp.DATA = {
     {
       tag: "Dados & Python",
       title: "Análise de Churn Rate",
+      image: "Componetes/projetos/churn.svg",
       pt: "Análise exploratória em Python e Pandas diagnosticando taxa de churn de 56% com plano estruturado de redução para 18%.",
       en: "Exploratory data analysis in Python & Pandas diagnosing a 56% churn rate with an action plan to reduce it to 18%.",
       stack: ["Python", "Pandas", "Análise de Dados"],
@@ -97,6 +102,7 @@ window.AliceApp.DATA = {
     {
       tag: "Automação RPA",
       title: "Automação de Processos & Relatórios",
+      image: "Componetes/projetos/automacao.svg",
       pt: "Scripts RPA com PyAutoGUI e Pandas para automatizar relatórios de faturamento, reduzindo trabalho manual repetitivo e erros operacionais.",
       en: "RPA scripts using PyAutoGUI and Pandas to automate billing reports, cutting repetitive manual work and operational errors.",
       stack: ["Python", "RPA", "PyAutoGUI", "Pandas"],
@@ -105,6 +111,7 @@ window.AliceApp.DATA = {
     {
       tag: "Inteligência Artificial",
       title: "IA & Previsão de Credit Scoring",
+      image: "Componetes/projetos/credit-scoring.svg",
       pt: "Modelagem preditiva de risco de crédito com Machine Learning utilizando RandomForest e KNN.",
       en: "Predictive credit risk modeling with Machine Learning using RandomForest and KNN.",
       stack: ["Python", "Scikit-learn", "RandomForest", "KNN"],
@@ -113,6 +120,7 @@ window.AliceApp.DATA = {
     {
       tag: "Web Full-Stack",
       title: "Estudo da Raposa",
+      image: "Componetes/projetos/fox-study.svg",
       pt: "Plataforma de estudos full-stack com Pomodoro, flashcards e gestão de matérias, construída com foco em usabilidade e estrutura limpa.",
       en: "Full-stack study platform with Pomodoro, flashcards and subject management, built with focus on usability and clean structure.",
       stack: ["JavaScript", "Node.js", "SQL", "HTML5", "CSS3"],

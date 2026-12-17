@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Fredoka, 'Plus Jakarta Sans', sans-serif">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2d1636" opacity=".12"/></pattern>
+  </defs>
+  <rect width="640" height="400" fill="#f1e8ff"/>
+  <rect width="640" height="400" fill="url(#dots)"/>
+  <path d="M560 44l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M74 330l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffe69c" stroke="#2d1636" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <g>
+    <rect x="220" y="48" width="216" height="330" rx="34" fill="#2d1636" opacity=".18"/>
+    <rect x="212" y="40" width="216" height="330" rx="34" fill="#fff" stroke="#2d1636" stroke-width="3.5"/>
+    <rect x="224" y="52" width="192" height="306" rx="24" fill="#fff8e7" stroke="#2d1636" stroke-width="2.5"/>
+    <rect x="290" y="58" width="60" height="14" rx="7" fill="#2d1636"/>
+    <text x="236" y="106" font-size="20" font-weight="700" fill="#2d1636">Minhas peças</text>
+    <circle cx="396" cy="100" r="15" fill="#ffe69c" stroke="#2d1636" stroke-width="3"/>
+    <path d="M396 92v16M388 100h16" stroke="#2d1636" stroke-width="3" stroke-linecap="round"/>
+    <rect x="234" y="120" width="52" height="22" rx="11" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5"/>
+    <text x="260" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#2d1636">Todas</text>
+    <rect x="292" y="120" width="58" height="22" rx="11" fill="#fff" stroke="#2d1636" stroke-width="2.5"/>
+    <text x="321" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="#2d1636">Cima</text>
+    <rect x="356" y="120" width="52" height="22" rx="11" fill="#fff" stroke="#2d1636" stroke-width="2.5"/>
+    <text x="382" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="#2d1636">Baixo</text>
+    <rect x="234" y="152" width="74" height="74" rx="12" fill="#fff" stroke="#2d1636" stroke-width="3"/>
+    <rect x="239" y="157" width="64" height="64" rx="9" fill="#ffe69c" opacity=".45"/>
+    <path d="M256 172l10-6h10l10 6 8 12-8 5-4-4v26h-28v-26l-4 4-8-5z" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="324" y="152" width="74" height="74" rx="12" fill="#fff" stroke="#2d1636" stroke-width="3"/>
+    <rect x="329" y="157" width="64" height="64" rx="9" fill="#bde2ff" opacity=".45"/>
+    <path d="M348 166h26l3 48h-11l-5-32-5 32h-11z" fill="#9cc7f0" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="234" y="242" width="74" height="74" rx="12" fill="#fff" stroke="#2d1636" stroke-width="3"/>
+    <rect x="239" y="247" width="64" height="64" rx="9" fill="#f7bdd3" opacity=".45"/>
+    <path d="M259 260h24l10 38h-44z" fill="#f7a1b8" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/><path d="M259 266h24" stroke="#2d1636" stroke-width="2.5"/>
+    <rect x="324" y="242" width="74" height="74" rx="12" fill="#fff" stroke="#2d1636" stroke-width="3"/>
+    <rect x="329" y="247" width="64" height="64" rx="9" fill="#d9c2f5" opacity=".45"/>
+    <path d="M338 288v-14h14q4 8 14 10l14 4q6 2 6 8v2h-48z" fill="#fff" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(96 120)">
+    <path d="M28 4a12 12 0 1 1 18 10q-6 4-6 12L92 56H-12L40 26" fill="none" stroke="#2d1636" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="66" cy="-8" r="10" fill="#f7bdd3" stroke="#2d1636" stroke-width="2.5"/>
+    <text x="40" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#2d1636">IA preenche</text>
+    <text x="40" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#2d1636">os dados ✨</text>
+  </g>
+  <g transform="translate(468 236) rotate(-8)">
+    <rect x="6" y="6" width="120" height="56" rx="18" fill="#2d1636" opacity=".18"/>
+    <rect width="120" height="56" rx="18" fill="#f7a1b8" stroke="#2d1636" stroke-width="3.5"/>
+    <text x="60" y="37" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" stroke="#2d1636" stroke-width="1.2">MATCH!</text>
+  </g>
+  <g transform="translate(476 120)">
+    <rect width="104" height="40" rx="14" fill="#fff" stroke="#2d1636" stroke-width="3"/>
+    <text x="52" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#2d1636">look do dia</text>
+  </g>
+</svg>

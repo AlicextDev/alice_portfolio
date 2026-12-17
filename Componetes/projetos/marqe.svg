@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Fredoka, 'Plus Jakarta Sans', sans-serif">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2d1636" opacity=".12"/></pattern>
+  </defs>
+  <rect width="640" height="400" fill="#fde7ef"/>
+  <rect width="640" height="400" fill="url(#dots)"/>
+  <path d="M560 44l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M74 330l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#bcebd7" stroke="#2d1636" stroke-width="2.2" stroke-linejoin="round"/>
+  <g>
+    <rect x="117" y="77" width="380" height="250" rx="16" fill="#2d1636" opacity=".18"/>
+    <rect x="110" y="70" width="380" height="250" rx="16" fill="#fff" stroke="#2d1636" stroke-width="3.5"/>
+    <path d="M110 110h380" stroke="#2d1636" stroke-width="3"/>
+    <path d="M126 71.75h348a14.25 14.25 0 0 1 14.25 14.25V108.5H111.75V86A14.25 14.25 0 0 1 126 71.75z" fill="#f5bfd6"/>
+    <circle cx="132" cy="90" r="6" fill="#fff" stroke="#2d1636" stroke-width="2.5"/>
+    <circle cx="152" cy="90" r="6" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5"/>
+    <circle cx="172" cy="90" r="6" fill="#bcebd7" stroke="#2d1636" stroke-width="2.5"/>
+    <text x="472" y="96" text-anchor="end" font-size="15" font-weight="600" fill="#2d1636">marqê / agendar</text>
+  </g>
+  <rect x="140" y="150" width="100" height="42" rx="12" fill="#fff" opacity="1" stroke="#2d1636" stroke-width="3"/><text x="190" y="178" text-anchor="middle" font-size="18" font-weight="600" fill="#2d1636">09:00</text>
+  <rect x="258" y="150" width="100" height="42" rx="12" fill="#eee0f5" opacity="0.45" stroke="#2d1636" stroke-width="3"/><text x="308" y="178" text-anchor="middle" font-size="18" font-weight="600" fill="#2d1636" text-decoration="line-through">10:30</text>
+  <rect x="376" y="150" width="100" height="42" rx="12" fill="#d96b96" opacity="1" stroke="#2d1636" stroke-width="3"/><text x="426" y="178" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">14:00</text>
+  <rect x="140" y="208" width="100" height="42" rx="12" fill="#fff" opacity="1" stroke="#2d1636" stroke-width="3"/><text x="190" y="236" text-anchor="middle" font-size="18" font-weight="600" fill="#2d1636">15:30</text>
+  <rect x="258" y="208" width="100" height="42" rx="12" fill="#fff" opacity="1" stroke="#2d1636" stroke-width="3"/><text x="308" y="236" text-anchor="middle" font-size="18" font-weight="600" fill="#2d1636">17:00</text>
+  <rect x="376" y="208" width="100" height="42" rx="12" fill="#fff" opacity="1" stroke="#2d1636" stroke-width="3"/><text x="426" y="236" text-anchor="middle" font-size="18" font-weight="600" fill="#2d1636">18:30</text>
+  <text x="134" y="136" font-size="16" font-weight="700" fill="#2d1636">Qui · 18 dez</text>
+  <g transform="translate(372 250)">
+    <rect x="6" y="6" width="210" height="92" rx="18" fill="#2d1636" opacity=".18"/>
+    <path d="M18 0h174a18 18 0 0 1 18 18v52a18 18 0 0 1-18 18H34l-22 14 6-16A18 18 0 0 1 0 70V18A18 18 0 0 1 18 0z" fill="#bcebd7" stroke="#2d1636" stroke-width="3.5" stroke-linejoin="round"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#2f7a5b">robô do WhatsApp</text>
+    <text x="18" y="56" font-size="16" font-weight="600" fill="#2d1636">Horário das 14:00</text>
+    <text x="18" y="76" font-size="16" font-weight="600" fill="#2d1636">confirmado ✓</text>
+  </g>
+</svg>

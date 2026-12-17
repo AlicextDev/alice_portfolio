@@ -147,7 +147,11 @@ window.AliceApp.createOS = function ({ state, data, audio, getDesk }) {
       const actionsHtml = githubHtml || arcadeHtml || noteHtml
         ? `<div class="proj-actions">${arcadeHtml}${githubHtml}${noteHtml}</div>`
         : "";
+      const coverHtml = p.image
+        ? `<div class="proj-cover"><img src="${p.image}" alt="" loading="lazy" /></div>`
+        : "";
       card.innerHTML = `
+        ${coverHtml}
         <div class="proj-top"><span class="proj-tag">${p.tag}</span><strong>${p.title}</strong></div>
         <p data-pt="${p.pt}" data-en="${p.en}">${p[state.lang]}</p>
         <div class="chips">${chipsHtml}</div>

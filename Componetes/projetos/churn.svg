@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Fredoka, 'Plus Jakarta Sans', sans-serif">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2d1636" opacity=".12"/></pattern>
+  </defs>
+  <rect width="640" height="400" fill="#f3ebff"/>
+  <rect width="640" height="400" fill="url(#dots)"/>
+  <path d="M560 44l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M74 330l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#d9c2f5" stroke="#2d1636" stroke-width="2.2" stroke-linejoin="round"/>
+  <g>
+    <rect x="107" y="55" width="440" height="300" rx="16" fill="#2d1636" opacity=".18"/>
+    <rect x="100" y="48" width="440" height="300" rx="16" fill="#fff" stroke="#2d1636" stroke-width="3.5"/>
+    <path d="M100 88h440" stroke="#2d1636" stroke-width="3"/>
+    <path d="M116 49.75h408a14.25 14.25 0 0 1 14.25 14.25V86.5H101.75V64A14.25 14.25 0 0 1 116 49.75z" fill="#f5bfd6"/>
+    <circle cx="122" cy="68" r="6" fill="#fff" stroke="#2d1636" stroke-width="2.5"/>
+    <circle cx="142" cy="68" r="6" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5"/>
+    <circle cx="162" cy="68" r="6" fill="#bcebd7" stroke="#2d1636" stroke-width="2.5"/>
+    <text x="522" y="74" text-anchor="end" font-size="15" font-weight="600" fill="#2d1636">churn_analysis.ipynb</text>
+  </g>
+  <rect x="150" y="160" width="36" height="150" rx="8" fill="#f7bdd3" stroke="#2d1636" stroke-width="3"/>
+  <rect x="208" y="190" width="36" height="120" rx="8" fill="#d9c2f5" stroke="#2d1636" stroke-width="3"/>
+  <rect x="266" y="140" width="36" height="170" rx="8" fill="#ffe0b5" stroke="#2d1636" stroke-width="3"/>
+  <rect x="324" y="215" width="36" height="95" rx="8" fill="#f7bdd3" stroke="#2d1636" stroke-width="3"/>
+  <rect x="382" y="180" width="36" height="130" rx="8" fill="#d9c2f5" stroke="#2d1636" stroke-width="3"/>
+  <rect x="440" y="230" width="36" height="80" rx="8" fill="#ffe0b5" stroke="#2d1636" stroke-width="3"/>
+  <path d="M130 310h380" stroke="#2d1636" stroke-width="3" stroke-linecap="round"/>
+  <path d="M168 128L226 150L284 120L342 196L400 168L458 232" fill="none" stroke="#d96b96" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="458" cy="232" r="8" fill="#d96b96" stroke="#2d1636" stroke-width="3"/>
+  <g transform="translate(396 102)">
+    <rect width="122" height="46" rx="14" fill="#fff" stroke="#2d1636" stroke-width="3"/>
+    <text x="61" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#2d1636">56% → 18%</text>
+  </g>
+</svg>

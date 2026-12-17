@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Fredoka, 'Plus Jakarta Sans', sans-serif">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2d1636" opacity=".12"/></pattern>
+  </defs>
+  <rect width="640" height="400" fill="#e8f7f0"/>
+  <rect width="640" height="400" fill="url(#dots)"/>
+  <path d="M560 44l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffe69c" stroke="#2d1636" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M74 330l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#bcebd7" stroke="#2d1636" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <g stroke="#2d1636" stroke-width="3.5" stroke-linecap="round">
+    <path d="M190 110L120 190M190 110L260 190M120 190L80 270M120 190L160 270M260 190L300 270"/>
+  </g>
+  <g stroke="#2d1636" stroke-width="3.5">
+    <circle cx="190" cy="104" r="26" fill="#d9c2f5"/>
+    <circle cx="120" cy="190" r="22" fill="#f7bdd3"/><circle cx="260" cy="190" r="22" fill="#f7bdd3"/>
+    <rect x="62" y="262" width="36" height="36" rx="10" fill="#bcebd7"/><rect x="142" y="262" width="36" height="36" rx="10" fill="#ffd4e5"/><rect x="282" y="262" width="36" height="36" rx="10" fill="#bcebd7"/>
+  </g>
+  <text x="190" y="330" text-anchor="middle" font-size="17" font-weight="700" fill="#2d1636">RandomForest · KNN</text>
+  <g transform="translate(470 220)">
+    <path d="M-110 0a110 110 0 0 1 220 0" fill="none" stroke="#2d1636" stroke-width="30" stroke-linecap="round"/>
+    <path d="M-110 0a110 110 0 0 1 55-95" fill="none" stroke="#f7a1b8" stroke-width="22" stroke-linecap="round"/>
+    <path d="M-55-95a110 110 0 0 1 110 0" fill="none" stroke="#ffe69c" stroke-width="22"/>
+    <path d="M55-95a110 110 0 0 1 55 95" fill="none" stroke="#8fd9b6" stroke-width="22" stroke-linecap="round"/>
+    <path d="M0 0L62-62" stroke="#2d1636" stroke-width="6" stroke-linecap="round"/>
+    <circle r="14" fill="#fff" stroke="#2d1636" stroke-width="4"/>
+    <text y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#2d1636">Score: Good</text>
+  </g>
+</svg>
