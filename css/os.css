@@ -509,3 +509,7 @@
   border: 1.5px dashed rgba(177, 94, 152, 0.35);
   border-radius: 12px;
 }
+
+/* Currículo: botões de abrir e baixar o PDF */
+.cv-actions { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+.cv-actions a { text-decoration: none; display: inline-flex; align-items: center; padding: 7px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 2px 0 var(--ink); }

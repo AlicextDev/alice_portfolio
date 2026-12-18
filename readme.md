@@ -43,7 +43,3 @@ O campo opcional `arcade: true` mostra o botão "Jogar no Arcade" e `note` mostr
 ## Como rodar
 
 Abra `index.html` diretamente no navegador (ou use Live Server / GitHub Pages). Não há dependências para instalar.
-
-## Em breve
-
-- **Currículo:** nova versão em PDF.
