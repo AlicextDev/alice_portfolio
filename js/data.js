@@ -48,6 +48,12 @@ window.AliceApp.DATA = {
       role: "Desenvolvedora Front-end e Back-end (Residência) — Porto Digital",
       pt: "Interfaces web responsivas e APIs em Node.js (CRUD) integradas a bancos relacionais (projetos com Portal de Compras Públicas e Extreme Group), validação de rotas (Postman/Insomnia) e padronização com Docker.",
       en: "Responsive web interfaces and Node.js (CRUD) APIs integrated with relational databases (projects with Portal de Compras Públicas & Extreme Group), route validation (Postman/Insomnia), and Docker standardization."
+    },
+    {
+      date: "ABR/2024 — JUL/2024",
+      role: "Monitora Voluntária de Informática Básica para a Terceira Idade — UCB",
+      pt: "Instrutora voluntária em projeto de inclusão digital para idosos da comunidade, com colegas da UCB: uso do computador, navegação segura na web e pacote Office (Word, Excel e PowerPoint), traduzindo conceitos técnicos de forma acessível.",
+      en: "Volunteer instructor in a digital inclusion project for seniors in the community, alongside UCB classmates: computer basics, safe web browsing, and the Office suite (Word, Excel, and PowerPoint), translating technical concepts in an accessible way."
     }
   ],
 
@@ -134,6 +140,7 @@ window.AliceApp.DATA = {
     { src: "Componetes/campus paty.jpeg", pt: "Campus Party — Bastidores Tech", en: "Campus Party — Tech Highlights" },
     { src: "Componetes/grupo do coday.jpeg", pt: "Coday — Equipe FarmáciaSUS", en: "Coday — FarmáciaSUS Team" },
     { src: "Componetes/coday com representantes da extreme group.jpeg", pt: "Coday com Extreme Group", en: "Coday with Extreme Group" },
+    { src: "Componetes/informatica terceira idade.jpeg", pt: "Monitoria — Informática Básica para a Terceira Idade", en: "Volunteering — Basic Computing for Seniors" },
     { src: "Componetes/bsides.jpeg", pt: "BSides — Segurança & Comunidade", en: "BSides — Security & Community" },
     { src: "Componetes/estudos1.jpeg", pt: "Rotina de Estudos & Arquitetura", en: "Study & Architecture Routine" }
   ],
